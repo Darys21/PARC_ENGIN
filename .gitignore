@@ -1,0 +1,13 @@
+Data/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.xlsx
+*.xls
+*.csv
+*.pbix
+*.pbit
+*.ipynb
+power_app/
+*.png
