@@ -208,7 +208,7 @@ Screens:
                               BorderColor: =RGBA(245, 245, 245, 1)
                               Default: =CurrentItem
                               Fill: =RGBA(250, 250, 250, 1)
-                              Items: =Search([@Parc_Engins], SearchInput1.Text, Title, Title)
+                              Items: =Search([@Parc_Engins], SearchInput1.Text, Title, Modele)
                               LayoutMinWidth: =0
                               OnSelect: |-
                                 =UpdateContext({ itemSelected: true, CurrentItem: ThisItem })
@@ -516,7 +516,7 @@ Screens:
                                     NumberOfColumns: =2
                                     OnFailure: =Notify("Impossible d’enregistrer. Vérifiez si le formulaire contient des erreurs.", NotificationType.Error)
                                     OnSuccess: |-
-                                      =UpdateContext({ CurrentItem: Self.LastSubmit, editMode: false, newMode: false })
+                                      =Notify("Enregistrement enregistré avec succès.", NotificationType.Success); UpdateContext({ CurrentItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false, deleteMode: false })
                                   Children:
                                     - Title_DataCard1:
                                         Control: TypedDataCard@1.0.8
@@ -2200,7 +2200,7 @@ Screens:
                                     HoverColor: =RGBA(255, 255, 255, 1)
                                     HoverFill: =RGBA(16, 110, 190, 1)
                                     OnSelect: |-
-                                      =Remove([@Parc_Engins], selectedRecord); If(IsEmpty(Errors([@Parc_Engins], selectedRecord)), UpdateContext( { CurrentItem: First([@Parc_Engins]), itemSelected: false, editMode: false, newMode: false, deleteMode: false }));
+                                      =IfError(Remove([@Parc_Engins], selectedRecord), Notify("La suppression a échoué : " & FirstError.Message, NotificationType.Error), UpdateContext({ CurrentItem: First([@Parc_Engins]), itemSelected: false, editMode: false, newMode: false, deleteMode: false }); Notify("Engin supprimé avec succès.", NotificationType.Success))
                                     PressedBorderColor: =RGBA(0, 69, 120, 1)
                                     PressedColor: =RGBA(255, 255, 255, 1)
                                     PressedFill: =RGBA(16, 110, 190, 1)
