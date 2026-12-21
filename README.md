@@ -27,6 +27,11 @@ worksheet names, and column mappings to your own data before running it.
 
 Keep operational data local and do not commit it to a public repository.
 
+## Power Platform assets
+
+- `power_app/` contains the exported YAML source for the Power Apps screens.
+- `power_bi_project/` is reserved for the Power BI project source files.
+
 ## Run
 
 ```powershell
