@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ovlocation0000001",
+  "position": {
+    "x": 852,
+    "y": 190,
+    "z": 10,
+    "width": 404,
+    "height": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Localisation"
+                }
+              },
+              "queryRef": "Parc_Engins.Localisation",
+              "nativeQueryRef": "Localisation"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Total Engins"
+                }
+              },
+              "queryRef": "Parc_Engins.Total Engins",
+              "nativeQueryRef": "Total Engins"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Répartition par localisation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

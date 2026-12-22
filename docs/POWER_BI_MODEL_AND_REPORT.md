@@ -2,9 +2,9 @@
 
 ## État de cette livraison
 
-Cette branche prépare le modèle sémantique et le squelette des pages. Les fichiers sources du dépôt ne contiennent pas de copie des données opérationnelles SharePoint : l'unicité réelle des numéros, les valeurs distinctes et les taux ne peuvent donc pas être calculés ni validés depuis GitHub.
+Cette branche prépare le modèle sémantique et construit les trois pages PBIR avec 32 visuels : 6 sur Accueil, 16 sur Overview et 10 sur Analyse du parc. Les fichiers sources du dépôt ne contiennent pas de copie des données opérationnelles SharePoint : l'unicité réelle des numéros, les valeurs distinctes et les taux ne peuvent donc pas être calculés ni validés depuis GitHub.
 
-Les pages Accueil, Overview et Analyse du parc sont déclarées dans le PBIR. Les visuels et interactions ne sont pas encore matérialisés dans les dossiers `visuals`; cette livraison ne prétend donc pas être un tableau de bord visuellement terminé.
+Les pages comprennent des textes de présentation, des cartes KPI, des graphiques de répartition, des segments de filtre, un tableau d'inventaire et des navigateurs de pages. La structure JSON est écrite, mais l'ouverture, le rendu des visuels et les interactions doivent encore être validés dans Power BI Desktop.
 
 ## Source et périmètre
 
@@ -79,7 +79,7 @@ Le thème Power BI centralise ces couleurs. Utiliser principalement le bleu, ré
 2. **Overview** : volume, statuts, disponibilité, composition, localisation et qualité des données.
 3. **Analyse du parc** : recherche et tableau détaillé par numéro, catégorie, famille, marque, statut et localisation.
 
-Les pages sont au format 16:9 (1280 × 720). Les visuels et la navigation doivent être ajoutés dans une étape dédiée après validation du modèle.
+Les pages sont au format 16:9 (1280 × 720). Les visuels sont déjà définis dans les fichiers PBIR. Sur Analyse du parc, le segment N° Parc doit être configuré avec la recherche activée dans Power BI Desktop si elle ne l'est pas par défaut.
 
 ## Contrôles à effectuer dans Power BI Desktop
 

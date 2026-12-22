@@ -191,6 +191,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Version
+		isHidden
 		dataType: string
 		lineageTag: 9831b7f0-a31d-4340-a70c-91843061bc18
 		summarizeBy: none
