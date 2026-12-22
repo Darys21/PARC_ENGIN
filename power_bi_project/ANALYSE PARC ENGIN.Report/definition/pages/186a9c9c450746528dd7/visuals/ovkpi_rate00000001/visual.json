@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ovkpi_rate00000001",
   "position": {
-    "x": 1054,
-    "y": 72,
+    "x": 1016,
+    "y": 78,
     "z": 10,
-    "width": 194,
-    "height": 100,
+    "width": 240,
+    "height": 104,
     "tabOrder": 0
   },
   "visual": {
