@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ovkpi_maint0000001",
   "position": {
-    "x": 642,
-    "y": 72,
+    "x": 768,
+    "y": 78,
     "z": 10,
-    "width": 194,
-    "height": 100,
+    "width": 236,
+    "height": 104,
     "tabOrder": 0
   },
   "visual": {

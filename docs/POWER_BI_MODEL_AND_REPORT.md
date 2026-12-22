@@ -81,6 +81,40 @@ Le thème Power BI centralise ces couleurs. Utiliser principalement le bleu, ré
 
 Les pages sont au format 16:9 (1280 × 720). Les visuels sont déjà définis dans les fichiers PBIR. Sur Analyse du parc, le segment N° Parc doit être configuré avec la recherche activée dans Power BI Desktop si elle ne l'est pas par défaut.
 
+## Révision du design et de la disposition
+
+Les positions des visuels ont été réorganisées sur la grille 16:9 (1280 × 720), sans modifier les champs sources ni les mesures.
+
+### Accueil
+- Bandeau supérieur : titre et navigation sur une même ligne.
+- Corps en deux colonnes : présentation à gauche, objectifs à droite.
+- Bloc concepteur sous la présentation.
+- Mention de périmètre et de fraîcheur en pied de page.
+- Pas de KPI ni de graphique sur cette page d'introduction.
+
+### Overview
+- Bandeau supérieur : titre à gauche, actualisation UTC et navigation à droite.
+- Première rangée : cinq KPI prioritaires (parc total, disponibles, indisponibles, maintenance et taux de disponibilité).
+- Zone centrale : composition par catégorie/famille, répartition des statuts et répartition par localisation.
+- Zone basse : trois indicateurs de vigilance (proposés au rebut, sans statut, sans localisation) et une note de périmètre.
+- Le KPI « Proposés au rebut » est volontairement déplacé dans la zone de vigilance pour distinguer l'état global du parc des situations qui appellent une attention particulière.
+
+### Analyse du parc
+- Bandeau supérieur avec navigation.
+- Six filtres répartis sur deux rangées de trois : N° Parc, catégorie, famille, marque, statut et localisation.
+- Tableau d'inventaire pleine largeur sous les filtres, avec les huit champs déjà présents.
+- La recherche du segment N° Parc reste à activer/contrôler dans Power BI Desktop.
+
+### Interactions et principes visuels
+- Les graphiques de l'Overview conservent le filtrage croisé des autres visuels (`drillFilterOtherVisuals`).
+- Les segments de l'Analyse filtrent le tableau d'inventaire.
+- La navigation entre les pages reste assurée par les navigateurs de pages.
+- Hiérarchie visuelle : bleu foncé pour les titres, bleu pour les données principales, jaune réservé à l'accent, gris pour les informations secondaires.
+- Les visuels restent sur fond clair ; pas d'ombres, de dégradés ou de décorations inutiles.
+- Aucun visuel cartographique, aucune fiche individuelle et aucune page d'historique n'ont été ajoutés : les tables et coordonnées nécessaires ne sont pas présentes dans la source actuelle.
+
+Cette révision améliore la disposition et la hiérarchie. Les options de formatage avancé, le rendu des cartes/graphes, les tooltips, les interactions réelles et la recherche des segments doivent encore être vérifiés dans Power BI Desktop ; ils ne sont pas considérés comme validés par la seule modification des fichiers PBIR.
+
 ## Contrôles à effectuer dans Power BI Desktop
 
 1. Ouvrir le fichier PBIP et vérifier l'absence d'erreur de chargement TMDL.
