@@ -1,0 +1,20 @@
+table Meta_Actualisation
+	isHidden
+	column DateHeureUTC
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:mm
+		lineageTag: 31a7f34a-8e44-4f89-9d0b-9a7d34e5f201
+		summarizeBy: none
+		sourceColumn: DateHeureUTC
+
+	partition Meta_Actualisation = m
+		mode: import
+		source =
+				let
+				    DateUTC = DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow()),
+				    Source = #table(type table [DateHeureUTC = datetime], {{DateUTC}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
