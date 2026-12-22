@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ovrefresh00000001",
   "position": {
-    "x": 600,
-    "y": 12,
+    "x": 670,
+    "y": 14,
     "z": 10,
     "width": 210,
-    "height": 52,
+    "height": 44,
     "tabOrder": 0
   },
   "visual": {
