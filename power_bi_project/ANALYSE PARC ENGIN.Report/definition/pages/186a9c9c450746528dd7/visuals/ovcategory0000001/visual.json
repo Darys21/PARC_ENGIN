@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ovcategory0000001",
+  "position": {
+    "x": 24,
+    "y": 190,
+    "z": 10,
+    "width": 395,
+    "height": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Categorie"
+                }
+              },
+              "queryRef": "Parc_Engins.Categorie",
+              "nativeQueryRef": "Categorie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Famille"
+                }
+              },
+              "queryRef": "Parc_Engins.Famille",
+              "nativeQueryRef": "Famille"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Total Engins"
+                }
+              },
+              "queryRef": "Parc_Engins.Total Engins",
+              "nativeQueryRef": "Total Engins"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Composition par catégorie et famille'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
