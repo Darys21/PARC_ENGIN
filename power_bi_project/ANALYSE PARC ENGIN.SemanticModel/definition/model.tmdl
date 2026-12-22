@@ -8,11 +8,12 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Parc_Engins"]
+annotation PBI_QueryOrder = ["Parc_Engins","Meta_Actualisation"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Parc_Engins
+ref table Meta_Actualisation
 ref table DateTableTemplate_a212cbf0-aefd-4f36-a41f-c2ee3de57cb2
 ref table LocalDateTable_2e49d2c9-f95a-426a-bbae-3bc7e366213e
 ref table LocalDateTable_7c9da959-d16d-4aa1-9efe-73f9fb81ba75
