@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "ovcategory0000001",
   "position": {
     "x": 24,
     "y": 190,
     "z": 10,
-    "width": 395,
     "height": 250,
+    "width": 395,
     "tabOrder": 0
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "Parc_Engins.Categorie",
-              "nativeQueryRef": "Categorie"
+              "nativeQueryRef": "Categorie",
+              "active": true
             },
             {
               "field": {
@@ -42,7 +42,8 @@
                 }
               },
               "queryRef": "Parc_Engins.Famille",
-              "nativeQueryRef": "Famille"
+              "nativeQueryRef": "Famille",
+              "active": false
             }
           ]
         },
@@ -87,6 +88,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

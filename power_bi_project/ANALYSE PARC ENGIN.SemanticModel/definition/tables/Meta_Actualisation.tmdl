@@ -1,5 +1,7 @@
 table Meta_Actualisation
 	isHidden
+	lineageTag: 3b8640c5-a80c-4e6d-83d4-99853d0443bc
+
 	column DateHeureUTC
 		dataType: dateTime
 		formatString: dd/mm/yyyy hh:mm

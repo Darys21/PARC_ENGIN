@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "anslicer05000000000",
   "position": {
     "x": 1054,
     "y": 76,
     "z": 10,
-    "width": 194,
     "height": 76,
+    "width": 194,
     "tabOrder": 0
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "Parc_Engins.Localisation",
-              "nativeQueryRef": "Localisation"
+              "nativeQueryRef": "Localisation",
+              "active": true
             }
           ]
         }
@@ -55,6 +55,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

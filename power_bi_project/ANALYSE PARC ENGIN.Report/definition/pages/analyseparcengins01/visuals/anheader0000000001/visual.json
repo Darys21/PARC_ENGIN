@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "anheader0000000001",
   "position": {
     "x": 24,
     "y": 12,
     "z": 100,
-    "width": 600,
     "height": 48,
+    "width": 600,
     "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {

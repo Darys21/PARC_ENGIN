@@ -3,6 +3,18 @@
 A Python utility for consolidating equipment inventory, rental, and demand
 spreadsheets into a structured workbook for reporting.
 
+## Main update
+
+The consolidation now includes `equipment_register.xlsx` in addition to the
+inventory and rental workbooks:
+
+- Imports `General equipment`, `Rail vehicles`, and `Special equipment`.
+- Normalizes equipment identifiers and status values.
+- Gives the detailed equipment register priority when an identifier exists in
+  more than one source.
+- Removes duplicate equipment identifiers case-insensitively.
+- Writes `PARC`, `LOCATIONS`, `BESOINS`, `REFERENTIELS`, and `INFO` sheets.
+
 ## What it does
 
 - Reads configured spreadsheet sources.
@@ -24,6 +36,12 @@ This repository intentionally contains no source spreadsheets, generated
 reports, or organization-specific configuration. The consolidation script
 expects input workbooks under a local `Data` directory. Adapt its file names,
 worksheet names, and column mappings to your own data before running it.
+
+The default input names are:
+
+- `inventory_and_needs.xlsx`
+- `rental_tracking.xlsx`
+- `equipment_register.xlsx`
 
 Keep operational data local and do not commit it to a public repository.
 

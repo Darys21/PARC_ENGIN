@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "annav000000000001",
   "position": {
     "x": 850,
     "y": 12,
     "z": 900,
-    "width": 400,
     "height": 44,
+    "width": 400,
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "pageNavigator",
-    "drillFilterOtherVisuals": false
+    "visualType": "pageNavigator"
   }
 }
