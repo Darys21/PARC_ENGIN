@@ -1,0 +1,10 @@
+relationship 2d8deffe-9516-4138-a62e-ab2c577f4cc7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Parc_Engins.Modifié
+	toColumn: LocalDateTable_2e49d2c9-f95a-426a-bbae-3bc7e366213e.Date
+
+relationship 6eb6b270-58c4-44c9-8dc0-7426c85716bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Parc_Engins.Créé
+	toColumn: LocalDateTable_7c9da959-d16d-4aa1-9efe-73f9fb81ba75.Date
+

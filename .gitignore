@@ -10,3 +10,5 @@ __pycache__/
 *.pbit
 *.ipynb
 *.png
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

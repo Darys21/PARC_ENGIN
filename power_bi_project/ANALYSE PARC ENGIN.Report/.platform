@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ANALYSE PARC ENGIN"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "78ed43a6-8c33-4e86-990c-625f03f77997"
+  }
+}
