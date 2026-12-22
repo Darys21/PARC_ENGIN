@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "anslicer01000000000",
   "position": {
-    "x": 24,
+    "x": 230,
     "y": 76,
     "z": 10,
-    "width": 232,
+    "width": 194,
     "height": 76,
     "tabOrder": 0
   },
