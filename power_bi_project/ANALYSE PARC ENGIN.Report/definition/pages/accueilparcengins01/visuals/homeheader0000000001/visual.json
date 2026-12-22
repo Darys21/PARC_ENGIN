@@ -24,7 +24,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": 26,
-                      "color": "#FFFFFF",
+                      "color": "#123B5D",
                       "fontWeight": "bold"
                     }
                   }
@@ -37,7 +37,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": 12,
-                      "color": "#FFFFFF",
+                      "color": "#123B5D",
                       "fontWeight": "normal"
                     }
                   }
