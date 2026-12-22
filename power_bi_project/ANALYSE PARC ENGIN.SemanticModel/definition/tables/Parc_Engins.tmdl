@@ -309,47 +309,38 @@ table Parc_Engins
 	measure 'Total Engins' = CALCULATE(DISTINCTCOUNT('Parc_Engins'[Title]), FILTER('Parc_Engins', NOT ISBLANK('Parc_Engins'[Title]) && LEN(TRIM('Parc_Engins'[Title])) > 0))
 		formatString: #,##0
 		displayFolder: 01 - Parc
-		description: Nombre distinct de numéros de parc non vides.
 
 	measure 'Engins Disponibles' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) = "disponible"))
 		formatString: #,##0
 		displayFolder: 02 - Statuts
-		description: Nombre distinct d'engins dont le statut normalisé est Disponible.
 
 	measure 'Engins Indisponibles' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) = "indisponible"))
 		formatString: #,##0
 		displayFolder: 02 - Statuts
-		description: Nombre distinct d'engins dont le statut normalisé est Indisponible.
 
 	measure 'Engins Maintenance' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) IN { "maintenance", "maintenance cd", "maintenance ld" }))
 		formatString: #,##0
 		displayFolder: 02 - Statuts
-		description: Nombre distinct d'engins en maintenance CD ou LD, y compris le libellé générique Maintenance.
 
 	measure 'Engins Proposés au Rebut' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) IN { "proposé au rebut", "propose au rebut", "proposé au rébut", "propose au rébut" }))
 		formatString: #,##0
 		displayFolder: 02 - Statuts
-		description: Nombre distinct d'engins avec un statut Proposé au rebut, variantes accentuées comprises.
 
 	measure 'Engins Sans Statut' = CALCULATE([Total Engins], FILTER('Parc_Engins', ISBLANK('Parc_Engins'[Statut]) || LEN(TRIM('Parc_Engins'[Statut])) = 0))
 		formatString: #,##0
 		displayFolder: 03 - Qualité des données
-		description: Nombre distinct d'engins identifiés sans statut renseigné.
 
 	measure 'Engins Sans Localisation' = CALCULATE([Total Engins], FILTER('Parc_Engins', ISBLANK('Parc_Engins'[Localisation]) || LEN(TRIM('Parc_Engins'[Localisation])) = 0))
 		formatString: #,##0
 		displayFolder: 03 - Qualité des données
-		description: Nombre distinct d'engins identifiés sans localisation renseignée.
 
 	measure 'Taux Disponibilité' = DIVIDE([Engins Disponibles], [Total Engins] - [Engins Sans Statut])
 		formatString: 0.0%
 		displayFolder: 01 - Parc
-		description: Engins disponibles divisés par les engins disposant d'un statut non vide. Les statuts non vides non reconnus restent dans le dénominateur.
 
 	measure 'Dernière Actualisation' = MAX('Meta_Actualisation'[DateHeureUTC])
 		formatString: dd/mm/yyyy hh:mm
 		displayFolder: 04 - Actualisation
-		description: Horodatage UTC généré au rafraîchissement du modèle. Afficher explicitement le fuseau UTC dans le rapport.
 
 	partition Parc_Engins = m
 		mode: import
