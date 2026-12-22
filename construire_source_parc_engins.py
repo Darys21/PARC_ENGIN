@@ -522,6 +522,7 @@ def main():
     print(f"\nFichier généré : {OUTPUT_FILE}")
     print("Structure prête pour mise à jour par les équipes et exploitation en reporting.")
     print(" vous pouvez maintenant utiliser ce fichier pour vos besoins de suivi et de reporting.")
+    print("Merci de ne pas modifier les noms de feuilles ni les en-têtes de colonnes pour garantir la compatibilité avec les outils de reporting.")
 
 
 if __name__ == "__main__":
