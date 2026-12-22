@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "aninventory0000001",
+  "position": {
+    "x": 24,
+    "y": 198,
+    "z": 10,
+    "width": 1232,
+    "height": 490,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Title"
+                }
+              },
+              "queryRef": "Parc_Engins.Title",
+              "nativeQueryRef": "Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Categorie"
+                }
+              },
+              "queryRef": "Parc_Engins.Categorie",
+              "nativeQueryRef": "Categorie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Famille"
+                }
+              },
+              "queryRef": "Parc_Engins.Famille",
+              "nativeQueryRef": "Famille"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Marque"
+                }
+              },
+              "queryRef": "Parc_Engins.Marque",
+              "nativeQueryRef": "Marque"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Modele"
+                }
+              },
+              "queryRef": "Parc_Engins.Modele",
+              "nativeQueryRef": "Modele"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Localisation"
+                }
+              },
+              "queryRef": "Parc_Engins.Localisation",
+              "nativeQueryRef": "Localisation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Statut"
+                }
+              },
+              "queryRef": "Parc_Engins.Statut",
+              "nativeQueryRef": "Statut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parc_Engins"
+                    }
+                  },
+                  "Property": "Date_CD_LD"
+                }
+              },
+              "queryRef": "Parc_Engins.Date_CD_LD",
+              "nativeQueryRef": "Date_CD_LD"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inventaire des engins'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
