@@ -143,6 +143,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Modifié
+		isHidden
 		dataType: dateTime
 		formatString: General Date
 		lineageTag: efb7d347-f616-4382-bd78-75e13b8625d3
@@ -157,6 +158,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Créé
+		isHidden
 		dataType: dateTime
 		formatString: General Date
 		lineageTag: 39e26167-8579-418a-bae4-4bba49a01a33
@@ -206,6 +208,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Modifier
+		isHidden
 		dataType: string
 		lineageTag: e83baaa7-9473-4a44-adb5-443819dc8850
 		summarizeBy: none
@@ -214,6 +217,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Type
+		isHidden
 		dataType: string
 		lineageTag: b83d77ca-c547-4179-b1b8-eb6469187c03
 		summarizeBy: none
