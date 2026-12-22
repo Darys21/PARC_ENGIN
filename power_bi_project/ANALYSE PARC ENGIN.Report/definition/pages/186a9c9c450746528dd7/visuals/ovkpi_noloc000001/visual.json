@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ovkpi_noloc000001",
   "position": {
-    "x": 272,
-    "y": 488,
+    "x": 508,
+    "y": 520,
     "z": 10,
-    "width": 235,
-    "height": 112,
+    "width": 230,
+    "height": 100,
     "tabOrder": 0
   },
   "visual": {
