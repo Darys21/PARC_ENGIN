@@ -106,6 +106,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Balise de couleur'
+		isHidden
 		dataType: string
 		lineageTag: 010ccf11-0395-4d0f-9227-732570a2635e
 		summarizeBy: none
@@ -114,6 +115,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'ID de ressource de conformité'
+		isHidden
 		dataType: string
 		lineageTag: 6070b1f7-4b87-4fc5-a822-b7c4080b24cb
 		summarizeBy: none
@@ -122,6 +124,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column ID
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: f47fe834-c653-48bd-bb15-13f246333a43
@@ -131,6 +134,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Type de contenu'
+		isHidden
 		dataType: string
 		lineageTag: 9f60f99b-8337-4efe-8dac-53c639daea49
 		summarizeBy: none
@@ -139,6 +143,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Modifié
+		isHidden
 		dataType: dateTime
 		formatString: General Date
 		lineageTag: efb7d347-f616-4382-bd78-75e13b8625d3
@@ -153,6 +158,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Créé
+		isHidden
 		dataType: dateTime
 		formatString: General Date
 		lineageTag: 39e26167-8579-418a-bae4-4bba49a01a33
@@ -167,6 +173,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Créé par'
+		isHidden
 		dataType: string
 		lineageTag: 057d66e9-9f69-43b8-ab01-439487cb5625
 		summarizeBy: none
@@ -175,6 +182,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Modifié par'
+		isHidden
 		dataType: string
 		lineageTag: 512b8d9c-f505-4e26-b3dc-e361393b41c8
 		summarizeBy: none
@@ -191,6 +199,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Pièces jointes'
+		isHidden
 		dataType: string
 		lineageTag: 6d4ca0ee-e9d0-424b-80b3-5fc9f515da35
 		summarizeBy: none
@@ -199,6 +208,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Modifier
+		isHidden
 		dataType: string
 		lineageTag: e83baaa7-9473-4a44-adb5-443819dc8850
 		summarizeBy: none
@@ -207,6 +217,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column Type
+		isHidden
 		dataType: string
 		lineageTag: b83d77ca-c547-4179-b1b8-eb6469187c03
 		summarizeBy: none
@@ -223,6 +234,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Nombre d’enfants du dossier'
+		isHidden
 		dataType: string
 		lineageTag: 72370695-ac37-4f6c-96c0-7a0062c350df
 		summarizeBy: none
@@ -231,6 +243,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Paramètres de l’étiquette'
+		isHidden
 		dataType: string
 		lineageTag: 848e8e4e-421b-4a18-9571-813cbefdec58
 		summarizeBy: none
@@ -239,6 +252,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Étiquette de rétention'
+		isHidden
 		dataType: string
 		lineageTag: 62a7c116-0028-41bf-b65f-de83faf4ab30
 		summarizeBy: none
@@ -247,6 +261,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Étiquette de rétention appliquée'
+		isHidden
 		dataType: string
 		lineageTag: 712ed402-a154-439e-8a13-2dfe3392fc5a
 		summarizeBy: none
@@ -255,6 +270,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Étiquette appliquée par'
+		isHidden
 		dataType: string
 		lineageTag: e23370a6-b276-4299-9bdd-066fde10cc2a
 		summarizeBy: none
@@ -263,6 +279,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'L’élément est un enregistrement'
+		isHidden
 		dataType: string
 		lineageTag: fb1fdb0c-3728-4ec0-a9f1-8d5e891459d9
 		summarizeBy: none
@@ -271,6 +288,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Application créée par'
+		isHidden
 		dataType: string
 		lineageTag: 0f6870ec-bb65-45fe-b0b3-4b08aab7a285
 		summarizeBy: none
@@ -279,6 +297,7 @@ table Parc_Engins
 		annotation SummarizationSetBy = Automatic
 
 	column 'Application modifiée par'
+		isHidden
 		dataType: string
 		lineageTag: 8845f0a5-b61d-43b0-8f9d-d3c38bc93356
 		summarizeBy: none
@@ -286,14 +305,76 @@ table Parc_Engins
 
 		annotation SummarizationSetBy = Automatic
 
+	measure 'Total Engins' = CALCULATE(DISTINCTCOUNT('Parc_Engins'[Title]), FILTER('Parc_Engins', NOT ISBLANK('Parc_Engins'[Title]) && LEN(TRIM('Parc_Engins'[Title])) > 0))
+		formatString: #,##0
+		displayFolder: 01 - Parc
+		description: Nombre distinct de numéros de parc non vides.
+
+	measure 'Engins Disponibles' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) = "disponible"))
+		formatString: #,##0
+		displayFolder: 02 - Statuts
+		description: Nombre distinct d'engins dont le statut normalisé est Disponible.
+
+	measure 'Engins Indisponibles' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) = "indisponible"))
+		formatString: #,##0
+		displayFolder: 02 - Statuts
+		description: Nombre distinct d'engins dont le statut normalisé est Indisponible.
+
+	measure 'Engins Maintenance' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) IN { "maintenance", "maintenance cd", "maintenance ld" }))
+		formatString: #,##0
+		displayFolder: 02 - Statuts
+		description: Nombre distinct d'engins en maintenance CD ou LD, y compris le libellé générique Maintenance.
+
+	measure 'Engins Proposés au Rebut' = CALCULATE([Total Engins], FILTER('Parc_Engins', LOWER(TRIM(COALESCE('Parc_Engins'[Statut], ""))) IN { "proposé au rebut", "propose au rebut", "proposé au rébut", "propose au rébut" }))
+		formatString: #,##0
+		displayFolder: 02 - Statuts
+		description: Nombre distinct d'engins avec un statut Proposé au rebut, variantes accentuées comprises.
+
+	measure 'Engins Sans Statut' = CALCULATE([Total Engins], FILTER('Parc_Engins', ISBLANK('Parc_Engins'[Statut]) || LEN(TRIM('Parc_Engins'[Statut])) = 0))
+		formatString: #,##0
+		displayFolder: 03 - Qualité des données
+		description: Nombre distinct d'engins identifiés sans statut renseigné.
+
+	measure 'Engins Sans Localisation' = CALCULATE([Total Engins], FILTER('Parc_Engins', ISBLANK('Parc_Engins'[Localisation]) || LEN(TRIM('Parc_Engins'[Localisation])) = 0))
+		formatString: #,##0
+		displayFolder: 03 - Qualité des données
+		description: Nombre distinct d'engins identifiés sans localisation renseignée.
+
+	measure 'Taux Disponibilité' = DIVIDE([Engins Disponibles], [Total Engins] - [Engins Sans Statut])
+		formatString: 0.0%
+		displayFolder: 01 - Parc
+		description: Engins disponibles divisés par les engins disposant d'un statut non vide. Les statuts non vides non reconnus restent dans le dénominateur.
+
+	measure 'Dernière Actualisation' = MAX('Meta_Actualisation'[DateHeureUTC])
+		formatString: dd/mm/yyyy hh:mm
+		displayFolder: 04 - Actualisation
+		description: Horodatage UTC généré au rafraîchissement du modèle. Afficher explicitement le fuseau UTC dans le rapport.
+
 	partition Parc_Engins = m
 		mode: import
 		source =
 				let
 				    Source = SharePoint.Tables("https://erametgroup-my.sharepoint.com/personal/jyd_anguilet_setrag_com", [Implementation="2.0", ViewMode="All"]),
-				    #"43053c1f-015c-4de9-950a-134ac08417bb" = Source{[Id="43053c1f-015c-4de9-950a-134ac08417bb"]}[Items]
+				    ListeParc = Source{[Id="43053c1f-015c-4de9-950a-134ac08417bb"]}[Items],
+				    ChampsMetier = {"Title", "Categorie", "Famille", "Marque", "Modele", "Fournisseur", "Localisation", "Statut", "Date_CD_LD"},
+				    NettoyerChampsTexte = Table.TransformColumns(
+				        ListeParc,
+				        List.Transform(
+				            ChampsMetier,
+				            (NomColonne) => {
+				                NomColonne,
+				                each if _ = null then null else if Value.Is(_, type text) then
+				                    let Valeur = Text.Trim(_)
+				                    in if Valeur = "" then null else Valeur
+				                else _,
+				                type any
+				            }
+				        ),
+				        null,
+				        MissingField.Ignore
+				    )
 				in
-				    #"43053c1f-015c-4de9-950a-134ac08417bb"
+				    NettoyerChampsTexte
 
 	annotation PBI_ResultType = Table
 

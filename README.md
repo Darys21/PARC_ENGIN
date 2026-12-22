@@ -39,3 +39,8 @@ python construire_source_parc_engins.py
 ```
 
 The generated workbook is written beside the script.
+
+
+## Power BI
+
+Le projet PBIP et la documentation de préparation du modèle sont disponibles dans `power_bi_project/` et `docs/POWER_BI_MODEL_AND_REPORT.md`.
