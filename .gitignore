@@ -12,3 +12,6 @@ __pycache__/
 *.png
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Images du rapport (logo, photo)
+!power_bi_project/**/RegisteredResources/*.png

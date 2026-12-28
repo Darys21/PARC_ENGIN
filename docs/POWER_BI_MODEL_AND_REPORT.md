@@ -2,9 +2,7 @@
 
 ## État de cette livraison
 
-Cette branche prépare le modèle sémantique et construit les trois pages PBIR avec 32 visuels : 6 sur Accueil, 16 sur Overview et 10 sur Analyse du parc. Les fichiers sources du dépôt ne contiennent pas de copie des données opérationnelles SharePoint : l'unicité réelle des numéros, les valeurs distinctes et les taux ne peuvent donc pas être calculés ni validés depuis GitHub.
-
-Les pages comprennent des textes de présentation, des cartes KPI, des graphiques de répartition, des segments de filtre, un tableau d'inventaire et des navigateurs de pages. La structure JSON est écrite, mais l'ouverture, le rendu des visuels et les interactions doivent encore être validés dans Power BI Desktop.
+Rapport PBIR de 5 pages. Les fichiers JSON respectent les schémas Microsoft. Les nouvelles formules DAX principales ont été exécutées sur le modèle ouvert dans Power BI Desktop. Le rendu visuel, les interactions et le chargement du TMDL restent à vérifier en ouvrant le projet.
 
 ## Source et périmètre
 
@@ -73,47 +71,31 @@ Les métadonnées techniques SharePoint (ID interne, type de contenu, balises, i
 
 Le thème Power BI centralise ces couleurs. Utiliser principalement le bleu, réserver le jaune aux éléments mis en évidence et éviter une palette différente par visuel.
 
-## Architecture des pages
+## Pages (format 1280 × 720)
 
-1. **Accueil** : présentation, objectif, concepteur Joan-Yves Darys ANGUILET — Data Analyst | Data Scientist — et accès à l'Overview.
-2. **Overview** : volume, statuts, disponibilité, composition, localisation et qualité des données.
-3. **Analyse du parc** : recherche et tableau détaillé par numéro, catégorie, famille, marque, statut et localisation.
+| Page | Question posée | Contenu |
+|---|---|---|
+| Accueil | À quoi sert le rapport ? | Titre, objectifs, concepteur, bouton vers l'Overview |
+| Overview | Où en est le parc ? | 4 KPI, composition (catégorie puis famille), statuts, localisation, points d'attention |
+| Priorités | Où agir ? | Disponibilité par famille, matrice localisation × statut, fiabilité des données, engins non disponibles |
+| Analyse du parc | Quel engin ? | 6 filtres, réinitialisation, tableau avec statut coloré, bouton « Voir la fiche » |
+| Fiche engin (masquée) | Que sait-on de lui ? | Page d'extraction (drill-through) sur le numéro de parc |
 
-Les pages sont au format 16:9 (1280 × 720). Les visuels sont déjà définis dans les fichiers PBIR. Sur Analyse du parc, le segment N° Parc doit être configuré avec la recherche activée dans Power BI Desktop si elle ne l'est pas par défaut.
+`Non disponibles` = engins avec un statut différent de `Disponible`. La maintenance en est un sous-ensemble.
 
-## Révision du design et de la disposition
+Écarts avec la maquette : pas de carte géographique (aucune coordonnée), pas de photo par engin, de prochaine maintenance ni d'historique (colonnes absentes). La composition est en barres car le nombre de familles n'est pas borné.
 
-Les positions des visuels ont été réorganisées sur la grille 16:9 (1280 × 720), sans modifier les champs sources ni les mesures.
+## Mesures ajoutées
 
-### Accueil
-- Bandeau supérieur : titre et navigation sur une même ligne.
-- Corps en deux colonnes : présentation à gauche, objectifs à droite.
-- Bloc concepteur sous la présentation.
-- Mention de périmètre et de fraîcheur en pied de page.
-- Pas de KPI ni de graphique sur cette page d'introduction.
+Les mesures portent leur description (`///`) dans `Parc_Engins.tmdl` : dossiers 02 à 07.
 
-### Overview
-- Bandeau supérieur : titre à gauche, actualisation UTC et navigation à droite.
-- Première rangée : cinq KPI prioritaires (parc total, disponibles, indisponibles, maintenance et taux de disponibilité).
-- Zone centrale : composition par catégorie/famille, répartition des statuts et répartition par localisation.
-- Zone basse : trois indicateurs de vigilance (proposés au rebut, sans statut, sans localisation) et une note de périmètre.
-- Le KPI « Proposés au rebut » est volontairement déplacé dans la zone de vigilance pour distinguer l'état global du parc des situations qui appellent une attention particulière.
+## Thème et images
 
-### Analyse du parc
-- Bandeau supérieur avec navigation.
-- Six filtres répartis sur deux rangées de trois : N° Parc, catégorie, famille, marque, statut et localisation.
-- Tableau d'inventaire pleine largeur sous les filtres, avec les huit champs déjà présents.
-- La recherche du segment N° Parc reste à activer/contrôler dans Power BI Desktop.
+`StaticResources/RegisteredResources/` contient le thème `SETRAG.json`, les icônes, ainsi que `logo.png` et `photo.png`, découpés dans la maquette. Ce sont des images provisoires, à remplacer par les fichiers officiels en gardant les mêmes noms.
 
-### Interactions et principes visuels
-- Les graphiques de l'Overview conservent le filtrage croisé des autres visuels (`drillFilterOtherVisuals`).
-- Les segments de l'Analyse filtrent le tableau d'inventaire.
-- La navigation entre les pages reste assurée par les navigateurs de pages.
-- Hiérarchie visuelle : bleu foncé pour les titres, bleu pour les données principales, jaune réservé à l'accent, gris pour les informations secondaires.
-- Les visuels restent sur fond clair ; pas d'ombres, de dégradés ou de décorations inutiles.
-- Aucun visuel cartographique, aucune fiche individuelle et aucune page d'historique n'ont été ajoutés : les tables et coordonnées nécessaires ne sont pas présentes dans la source actuelle.
+## Contrôle des données au 28/12/2026
 
-Cette révision améliore la disposition et la hiérarchie. Les options de formatage avancé, le rendu des cartes/graphes, les tooltips, les interactions réelles et la recherche des segments doivent encore être vérifiés dans Power BI Desktop ; ils ne sont pas considérés comme validés par la seule modification des fichiers PBIR.
+La liste chargée contient 1 seul élément (`Title` = Test).
 
 ## Contrôles à effectuer dans Power BI Desktop
 
@@ -125,4 +107,4 @@ Cette révision améliore la disposition et la hiérarchie. Les options de forma
 6. Valider les mesures sur des lignes d'engins connues.
 7. Enregistrer depuis Power BI Desktop et contrôler le diff PBIP avant publication.
 
-Aucun test Power BI Desktop n'a été exécuté dans cette livraison.
+Aucun test de rendu dans Power BI Desktop n'a été effectué.
