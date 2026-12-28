@@ -91,7 +91,7 @@ Les mesures portent leur description (`///`) dans `Parc_Engins.tmdl` : dossiers 
 
 ## Thème et images
 
-`StaticResources/RegisteredResources/` contient le thème `SETRAG.json`, les icônes, ainsi que `logo.png` et `photo.png`, découpés dans la maquette. Ce sont des images provisoires, à remplacer par les fichiers officiels en gardant les mêmes noms.
+`StaticResources/RegisteredResources/` contient le thème `SETRAG.json`, les icônes, ainsi que `logo.png` (logo SETRAG | Eramet fourni) et `photo.png`, image provisoire découpée dans la maquette, à remplacer en gardant le même nom.
 
 ## Contrôle des données au 28/12/2026
 
