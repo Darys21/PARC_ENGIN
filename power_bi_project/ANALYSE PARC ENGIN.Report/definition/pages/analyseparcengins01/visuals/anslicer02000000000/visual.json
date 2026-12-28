@@ -57,5 +57,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "14bd94d4392eb60305aa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Parc_Engins"
+              }
+            },
+            "Property": "Famille"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

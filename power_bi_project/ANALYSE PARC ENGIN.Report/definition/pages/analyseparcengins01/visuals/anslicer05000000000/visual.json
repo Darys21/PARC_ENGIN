@@ -34,6 +34,13 @@
         }
       }
     },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -57,5 +64,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d709666806a5c0d30271",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Parc_Engins"
+              }
+            },
+            "Property": "Localisation"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
