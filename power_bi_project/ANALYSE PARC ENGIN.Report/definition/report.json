@@ -2,13 +2,22 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "SETRAG - Parc Engins",
+      "name": "CY26SU02",
       "reportVersionAtImport": {
         "visual": "2.6.0",
         "report": "3.1.0",
         "page": "2.3.0"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SETRAG.json",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -32,9 +41,50 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "SETRAG - Parc Engins",
+          "name": "CY26SU02",
           "path": "BaseThemes/CY26SU02.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "SETRAG.json",
+          "path": "SETRAG.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "logo.png",
+          "path": "logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "photo.png",
+          "path": "photo.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_parc.svg",
+          "path": "icon_parc.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_ok.svg",
+          "path": "icon_ok.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_warn.svg",
+          "path": "icon_warn.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_tool.svg",
+          "path": "icon_tool.svg",
+          "type": "Image"
         }
       ]
     }

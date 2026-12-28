@@ -46,6 +46,137 @@ table Parc_Engins
 		displayFolder: 04 - Actualisation
 		lineageTag: 8a363e86-7859-4f67-bd14-b957af7c018f
 
+	/// Engins avec un statut différent de Disponible (inclut maintenance, rebut, indisponible).
+	measure 'Engins Non Disponibles' = [Total Engins] - [Engins Sans Statut] - COALESCE([Engins Disponibles], 0)
+		formatString: #,##0
+		displayFolder: 02 - Statuts
+		lineageTag: ccaa8e08-ed99-56eb-8cb0-48655e996acb
+
+	/// Part des engins non disponibles parmi ceux ayant un statut.
+	measure 'Part Non Disponibles' = DIVIDE([Engins Non Disponibles], [Total Engins] - [Engins Sans Statut])
+		formatString: 0.0%
+		displayFolder: 02 - Statuts
+		lineageTag: 14c5f445-d6d4-5990-adc4-3b623788587d
+
+	/// Part des engins en maintenance.
+	measure 'Part Maintenance' = DIVIDE(COALESCE([Engins Maintenance], 0), [Total Engins] - [Engins Sans Statut])
+		formatString: 0.0%
+		displayFolder: 02 - Statuts
+		lineageTag: 6e596a53-385a-509f-b7fd-ebb0399d72e3
+
+	/// Lignes en trop partageant un même numéro de parc.
+	measure 'Doublons N° Parc' = COUNTROWS(Parc_Engins) - DISTINCTCOUNT(Parc_Engins[Title]) + 0
+		formatString: #,##0
+		displayFolder: 03 - Qualité des données
+		lineageTag: 138c0867-edcf-58f3-a07d-b4e16ebfc9a7
+
+	/// Part des fiches avec catégorie, famille, marque, localisation et statut renseignés.
+	measure 'Taux Complétude' = DIVIDE(COUNTROWS(FILTER(Parc_Engins, NOT ISBLANK(Parc_Engins[Categorie]) && NOT ISBLANK(Parc_Engins[Famille]) && NOT ISBLANK(Parc_Engins[Marque]) && NOT ISBLANK(Parc_Engins[Localisation]) && NOT ISBLANK(Parc_Engins[Statut]))) + 0, COUNTROWS(Parc_Engins))
+		formatString: 0%
+		displayFolder: 03 - Qualité des données
+		lineageTag: 1064e262-c259-50fb-b0e9-37ae8dab150b
+
+	/// Phrase de synthèse.
+	measure 'Alerte Non Disponibles' = VAR n = COALESCE([Engins Non Disponibles], 0) RETURN IF(n = 0, "✓ Tous les engins avec statut sont disponibles", "• " & FORMAT(n, "#,0") & IF(n = 1, " engin non disponible", " engins non disponibles"))
+		displayFolder: 05 - Textes
+		lineageTag: 5d7a55fe-af10-5622-9339-3b0a12d873a4
+
+	/// Phrase de synthèse.
+	measure 'Alerte Maintenance' = VAR n = COALESCE([Engins Maintenance], 0) RETURN IF(n = 0, "✓ Aucun engin en maintenance", "• " & FORMAT(n, "#,0") & IF(n = 1, " engin en maintenance", " engins en maintenance"))
+		displayFolder: 05 - Textes
+		lineageTag: e8f9d792-b7ab-59cc-a333-7d77209f07eb
+
+	/// Phrase de synthèse.
+	measure 'Alerte Rebut' = VAR n = COALESCE([Engins Proposés au Rebut], 0) RETURN IF(n = 0, "✓ Aucun engin proposé au rebut", "• " & FORMAT(n, "#,0") & IF(n = 1, " engin proposé au rebut", " engins proposés au rebut"))
+		displayFolder: 05 - Textes
+		lineageTag: fe21d76f-ce0b-5f4a-91c2-c178fc2d081d
+
+	/// Phrase de synthèse.
+	measure 'Alerte Qualité' = VAR s = COALESCE([Engins Sans Statut], 0) VAR l = COALESCE([Engins Sans Localisation], 0) RETURN IF(s + l = 0, "✓ Statut et localisation renseignés partout", "• À compléter : " & s & " sans statut, " & l & " sans localisation")
+		displayFolder: 05 - Textes
+		lineageTag: 29258552-1a46-5617-bb8f-7f3787767745
+
+	/// Compteur de la page Analyse.
+	measure 'Libellé Nombre Affiché' = FORMAT(COALESCE([Total Engins], 0), "#,0") & " engin(s) affiché(s)"
+		displayFolder: 05 - Textes
+		lineageTag: 1bc93ef9-8d03-59dd-b8be-ea2da39183b8
+
+	/// Actualisation convertie en heure de Libreville (UTC+1, sans heure d’été).
+	measure 'Actualisation Libreville' = [Dernière Actualisation] + TIME(1, 0, 0)
+		formatString: dd/mm/yyyy hh:mm
+		displayFolder: 04 - Actualisation
+		lineageTag: 5bad0180-6ac1-5152-8e08-eddbd9ad7da9
+
+	/// Fond de la cellule Statut.
+	measure 'Couleur Fond Statut' = VAR s = LOWER(SELECTEDVALUE(Parc_Engins[Statut])) RETURN SWITCH(TRUE(), s = "disponible", "#DCEAF5", s = "indisponible", "#F2C300", CONTAINSSTRING(s, "maintenance"), "#123B5D", ISBLANK(s), "#FFFFFF", "#E2E8F0")
+		displayFolder: 06 - Mise en forme
+		lineageTag: 2a786134-797a-502c-b4ab-b69f11363174
+
+	/// Texte de la cellule Statut.
+	measure 'Couleur Texte Statut' = IF(CONTAINSSTRING(SELECTEDVALUE(Parc_Engins[Statut]), "maintenance"), "#FFFFFF", "#123B5D")
+		displayFolder: 06 - Mise en forme
+		lineageTag: c3d5d52a-2652-5a6e-850a-230fbbab06fc
+
+	/// Valeur de Title pour l’engin sélectionné.
+	measure 'Fiche N° Parc' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Title]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: e4185f19-4ead-5b8e-aff3-055f1faa481e
+
+	/// Valeur de Categorie pour l’engin sélectionné.
+	measure 'Fiche Catégorie' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Categorie]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 35f77f59-eacd-5cc2-8093-32918d52b302
+
+	/// Valeur de Famille pour l’engin sélectionné.
+	measure 'Fiche Famille' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Famille]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: ea0cb7b8-79db-50bd-b7cd-7db1aa195624
+
+	/// Valeur de Marque pour l’engin sélectionné.
+	measure 'Fiche Marque' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Marque]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 3c12bafd-d4c4-55a8-a1c1-9554465fe86f
+
+	/// Valeur de Modele pour l’engin sélectionné.
+	measure 'Fiche Modèle' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Modele]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 232ad149-77f5-59cb-894c-99b5becef493
+
+	/// Valeur de Fournisseur pour l’engin sélectionné.
+	measure 'Fiche Fournisseur' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Fournisseur]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 5a72fba6-7449-5187-a4b2-268cf0975533
+
+	/// Valeur de Statut pour l’engin sélectionné.
+	measure 'Fiche Statut' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Statut]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 5775fcec-2779-58b0-8bb8-f41367bc8a68
+
+	/// Valeur de Localisation pour l’engin sélectionné.
+	measure 'Fiche Localisation' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Localisation]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 80c0abae-7406-5653-b79d-f9445e1e000a
+
+	/// Valeur de Date_CD_LD pour l’engin sélectionné.
+	measure 'Fiche Date CD LD' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Date_CD_LD]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 9d2fd9cd-aa24-5ae0-829a-dcbe50380118
+
+	/// Valeur de Defauts pour l’engin sélectionné.
+	measure 'Fiche Défauts' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Defauts]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: b3a4a863-e02b-5f80-bd61-d41a00a73881
+
+	/// Valeur de Actions_en_cours pour l’engin sélectionné.
+	measure 'Fiche Actions' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Actions_en_cours]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 17e32711-40b6-5521-beb2-16c094bbbc91
+
+	/// Valeur de Observations pour l’engin sélectionné.
+	measure 'Fiche Observations' = IF(HASONEVALUE(Parc_Engins[Title]), COALESCE(SELECTEDVALUE(Parc_Engins[Observations]), "Non renseigné"), "Sélectionnez un engin")
+		displayFolder: 07 - Fiche engin
+		lineageTag: 6fe44ca3-d8fe-5756-a534-1b08aa4c39df
+
 	column Title
 		dataType: string
 		lineageTag: 99252b41-645a-4d3a-ac13-82196416f045

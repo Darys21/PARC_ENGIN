@@ -1,0 +1,40 @@
+{
+  "name": "SETRAG - Parc Engins",
+  "dataColors": [
+    "#0072BC",
+    "#F2C300",
+    "#123B5D",
+    "#5B9BD5",
+    "#94A3B8",
+    "#475569"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#123B5D",
+  "tableAccent": "#0072BC",
+  "good": "#0072BC",
+  "neutral": "#F2C300",
+  "bad": "#475569",
+  "hyperlink": "#0072BC",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#123B5D"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#123B5D"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#123B5D"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#123B5D"
+    }
+  }
+}
