@@ -486,8 +486,8 @@ table Parc_Engins
 		mode: import
 		source =
 				let
-				    Source = SharePoint.Tables("https://erametgroup-my.sharepoint.com/personal/jyd_anguilet_setrag_com", [Implementation="2.0", ViewMode="All"]),
-				    ListeParc = Source{[Id="43053c1f-015c-4de9-950a-134ac08417bb"]}[Items],
+				    Source = SharePoint.Tables(pUrlSharePoint, [Implementation="2.0", ViewMode="All"]),
+				    ListeParc = Source{[Id=pIdListeParc]}[Items],
 				    ChampsMetier = {"Title", "Categorie", "Famille", "Marque", "Modele", "Fournisseur", "Localisation", "Statut", "Date_CD_LD"},
 				    NettoyerChampsTexte = Table.TransformColumns(
 				        ListeParc,

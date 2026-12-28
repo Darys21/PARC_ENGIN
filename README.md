@@ -1,4 +1,24 @@
-# Equipment Data Consolidation
+# PARC ENGIN — suivi opérationnel du parc d'engins
+
+> **Phrase de décision (proposition à valider par le propriétaire du rapport) :**
+> pour les équipes qui suivent le parc au quotidien, décider où agir en premier
+> quand un engin devient indisponible, en maintenance ou proposé au rebut, à
+> partir de l'état courant du parc, relu à chaque actualisation. C'est un
+> dashboard **opérationnel** : il répond à « où en est le parc, où agir, quel
+> engin », pas à une analyse historique ni à un pilotage exécutif. La page
+> Overview donne la vue d'ensemble qui précède l'action.
+
+**Grain du modèle :** une ligne de `Parc_Engins` représente un engin, identifié
+par son numéro de parc (`Title`), dans son état courant. Il n'y a pas
+d'historique : chaque actualisation écrase l'état précédent.
+
+Documentation : [modèle et rapport](docs/POWER_BI_MODEL_AND_REPORT.md) ·
+[dictionnaire de KPI](docs/DICTIONNAIRE_KPI.md) ·
+[proposition historique et modèle en étoile](docs/PROPOSITION_HISTORIQUE_ETOILE.md)
+
+---
+
+# Equipment Data Consolidation (script Python)
 
 A Python utility for consolidating equipment inventory, rental, and demand
 spreadsheets into a structured workbook for reporting.
