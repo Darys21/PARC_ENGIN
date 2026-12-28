@@ -1,17 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
-  "name": "fichee001pageNavi",
+  "name": "1bbf3f750cb826c54400",
   "position": {
-    "x": 520,
-    "y": 10,
-    "z": 10,
-    "width": 480,
-    "height": 46,
-    "tabOrder": 10
+    "x": 360.06580724370781,
+    "y": 8.0461632903621858,
+    "z": 281,
+    "height": 46.265438919582564,
+    "width": 575.30067526089624,
+    "tabOrder": 281
   },
   "visual": {
     "visualType": "pageNavigator",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "fill": [
         {
@@ -228,6 +227,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

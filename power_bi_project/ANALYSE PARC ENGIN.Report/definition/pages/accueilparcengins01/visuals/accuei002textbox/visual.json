@@ -2,23 +2,21 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "accuei002textbox",
   "position": {
-    "x": 1030,
-    "y": 4,
+    "x": 1029.9089011663598,
+    "y": 4.0230816451810929,
     "z": 20,
-    "width": 230,
-    "height": 24,
+    "height": 28.161571516267649,
+    "width": 230.32142418661755,
     "tabOrder": 20
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
           "properties": {
             "paragraphs": [
               {
-                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Dernière actualisation (Libreville)",
@@ -101,6 +99,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

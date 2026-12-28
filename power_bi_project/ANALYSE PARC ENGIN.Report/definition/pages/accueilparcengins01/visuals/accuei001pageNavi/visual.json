@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "accuei001pageNavi",
   "position": {
-    "x": 520,
-    "y": 10,
+    "x": 360.06580724370781,
+    "y": 8.0461632903621858,
     "z": 10,
-    "width": 480,
-    "height": 46,
+    "height": 46.265438919582564,
+    "width": 575.30067526089624,
     "tabOrder": 10
   },
   "visual": {
     "visualType": "pageNavigator",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "fill": [
         {
@@ -228,6 +227,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

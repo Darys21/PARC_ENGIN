@@ -1,17 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
-  "name": "186a9c001pageNavi",
+  "name": "c4e8fc618e0a68627180",
   "position": {
-    "x": 520,
-    "y": 10,
-    "z": 10,
-    "width": 480,
-    "height": 46,
-    "tabOrder": 10
+    "x": 360.06580724370781,
+    "y": 8.0461632903621858,
+    "z": 171,
+    "height": 46.265438919582564,
+    "width": 596.421853898097,
+    "tabOrder": 171
   },
   "visual": {
     "visualType": "pageNavigator",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "fill": [
         {
@@ -228,6 +227,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -3,15 +3,14 @@
   "name": "accuei004textbox",
   "position": {
     "x": 0,
-    "y": 64,
+    "y": 64.369306322897486,
     "z": 40,
-    "width": 800,
-    "height": 656,
+    "height": 655.76230816451812,
+    "width": 1280.3457335788828,
     "tabOrder": 40
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -131,6 +130,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

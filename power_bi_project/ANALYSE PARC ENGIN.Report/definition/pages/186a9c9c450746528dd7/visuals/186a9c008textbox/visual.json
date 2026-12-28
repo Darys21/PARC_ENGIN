@@ -5,28 +5,26 @@
     "x": 100,
     "y": 136,
     "z": 80,
-    "width": 210,
     "height": 28,
+    "width": 210,
     "tabOrder": 80
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
           "properties": {
             "paragraphs": [
               {
-                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Parc total",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#123B5D",
-                      "fontWeight": "bold"
+                      "color": "#123b5d"
                     }
                   }
                 ]
@@ -102,6 +100,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
