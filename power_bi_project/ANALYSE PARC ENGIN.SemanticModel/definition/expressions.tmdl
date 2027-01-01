@@ -1,0 +1,5 @@
+expression pUrlSharePoint = "https://example.sharepoint.com/sites/EXEMPLE" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression pIdListeParc = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text

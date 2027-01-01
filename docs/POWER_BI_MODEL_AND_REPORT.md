@@ -7,9 +7,25 @@ Rapport PBIR de 5 pages. Les fichiers JSON respectent les schémas Microsoft. Le
 ## Source et périmètre
 
 - Source actuelle : liste SharePoint `Parc_Engins`.
-- Liste SharePoint ID : `43053c1f-015c-4de9-950a-134ac08417bb`.
 - Les tables LOCATIONS et BESOINS ne sont pas chargées dans le modèle actuel.
 - Le modèle reste en mode Import.
+- L'URL du site et l'identifiant de la liste ne sont plus codés en dur : ils
+  passent par les paramètres `pUrlSharePoint` et `pIdListeParc`
+  (`definition/expressions.tmdl`), livrés avec des valeurs fictives.
+
+## Paramètres de source
+
+Avant la première actualisation, régler les deux paramètres sur les vraies
+valeurs, qui ne doivent jamais être commitées dans ce dépôt public :
+
+1. Power BI Desktop : Transformer les données → Gérer les paramètres.
+2. `pUrlSharePoint` : URL du site SharePoint qui héberge la liste.
+3. `pIdListeParc` : identifiant de la liste `Parc_Engins` sur ce site.
+4. Dans le service Power BI, les mêmes valeurs se règlent dans les paramètres
+   du modèle sémantique, section Paramètres, avant l'actualisation planifiée.
+
+Tant que les valeurs fictives sont en place, l'actualisation échoue : c'est
+voulu, le dépôt ne contient aucune coordonnée réelle de la source.
 
 ## Préparation Power Query
 
@@ -20,6 +36,8 @@ Les champs de commentaires (`Defauts`, `Actions_en_cours`, `Observations`) ne so
 `Date_CD_LD` reste de type texte : SharePoint le définit comme texte dans le modèle actuel et son format réel n'a pas été vérifié. Ne pas le convertir avant d'avoir contrôlé les valeurs réelles.
 
 ## Mesures DAX
+
+Le dictionnaire complet des 34 mesures, avec définitions, périmètres, formats et ambiguïtés signalées, est dans [DICTIONNAIRE_KPI.md](DICTIONNAIRE_KPI.md). Le tableau ci-dessous reste le résumé des mesures principales.
 
 | Mesure | Définition |
 |---|---|
